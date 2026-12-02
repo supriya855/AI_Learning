@@ -12,7 +12,7 @@ client = OpenAI(
 )
 EMBED_MODEL = os.getenv("EMBEDDING_MODEL")
 
-chroma = chromadb.Client()
+chroma = chromadb.PersistentClient(path ="./chroma_db")#folder banano sab kuch store karlo here
 
 
 def get_embeddings(text):
@@ -35,10 +35,10 @@ embeddings = []
 for s in documents:
     embeddings.append(get_embeddings(s))
 
-zenyst_collection = chroma.create_collection("zenyst_knowledge_base",
+zenyst_collection = chroma.get_or_create_collection("zenyst_knowledge_base",
                                              configuration= {"hnsw:space": "cosine"})
 
-zenyst_collection.add(
+zenyst_collection.upsert(
     ids = ids,
     documents = documents,
     embeddings = embeddings
