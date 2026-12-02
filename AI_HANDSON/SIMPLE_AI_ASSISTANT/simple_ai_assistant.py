@@ -48,10 +48,10 @@ def stream_chat(messages):
                 )
                 if tool_call.id:
                     obj.id = tool_call.id
-                if tool_call.name:
-                    obj.name += tool_call.name
-                if tool_call.arguments:
-                    obj.arguments += tool_call.arguments
+                if tool_call.function.name:
+                    obj.function.name += tool_call.function.name
+                if tool_call.function.arguments:
+                    obj.function.arguments += tool_call.function.arguments
     except KeyboardInterrupt:
         print("\n Stopped by User")
         calls = {}
@@ -79,7 +79,7 @@ def payload_tool_calls(tool_calls):
     return payload
 
 messages = []
-messages.append({"role":"system","content":"Act as a techinal assistant respond with 100 words"})
+messages.append({"role":"system","content":"Act as a technical assistant and use the respective tool calls related to the user query and respond it in clear manner. You have company related data of Zenyst and you can use search_knowledge_base it to answer the user queries. If you don't know the answer, say 'I don't know'."})
 while True:
     user_input = input("\n🐥 ME:")
     if user_input.lower() in ["exit", "quit"]:
